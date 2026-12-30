@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { createBook, getBooks } from "./api/books.js";
+import BookForm from "./components/BookForm.jsx";
 
 function App() {
   const [books, setBooks] = useState([]);
@@ -7,11 +9,7 @@ function App() {
   useEffect(() => {
     async function loadBooks() {
       try {
-        const response = await fetch("/api/books");
-        if (!response.ok) {
-          throw new Error("Could not load books");
-        }
-        setBooks(await response.json());
+        setBooks(await getBooks());
       } catch (err) {
         setError(err.message);
       }
@@ -19,10 +17,16 @@ function App() {
     loadBooks();
   }, []);
 
+  async function handleAdd(book) {
+    const newBook = await createBook(book);
+    setBooks((current) => [newBook, ...current]);
+  }
+
   return (
     <main>
       <h1>Book Tracker</h1>
-      {error && <p>{error}</p>}
+      <BookForm onAdd={handleAdd} />
+      {error && <p role="alert">{error}</p>}
       <ul>
         {books.map((book) => (
           <li key={book._id}>
