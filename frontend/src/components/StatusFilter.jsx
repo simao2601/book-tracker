@@ -11,7 +11,7 @@ function StatusFilter({ books, selected, onSelect }) {
   ];
 
   return (
-    <div role="group" aria-label="Filter by status">
+    <div className="filter" role="group" aria-label="Filter by status">
       {options.map((option) => (
         <button
           key={option.value}

@@ -1,0 +1,249 @@
+:root {
+  --page: #dde5e6;
+  --ink: #16202a;
+  --muted: #43515b;
+  --wood: #8a5a33;
+  --shelf-back: #c3cfd0;
+  --accent: #c23f2b;
+  --danger: #9c2a1c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Besley", Rockwell, Georgia, serif;
+  line-height: 1.5;
+}
+
+main {
+  display: grid;
+  gap: 24px;
+  max-width: 1128px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+/* Buttons */
+button {
+  min-height: 46px;
+  padding: 0 22px;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--ink);
+  color: white;
+}
+
+button.danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+:focus-visible {
+  outline: 3px solid #1d5fb8;
+  outline-offset: 3px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Status filter */
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+
+.filter button {
+  padding: 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+}
+
+.filter button[aria-pressed="true"] {
+  border-bottom-color: var(--accent);
+}
+
+/* Bookcase */
+.bookcase {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  padding: 14px 14px 0;
+  background: var(--wood);
+}
+
+.shelf {
+  display: flex;
+  flex: 1 1 280px;
+  flex-direction: column;
+}
+
+.shelf ul {
+  display: flex;
+  flex-grow: 1;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0 2px;
+  min-height: 314px;
+  margin: 0;
+  padding: 0 12px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--shelf-back) 0 300px,
+    var(--wood) 300px 314px
+  );
+  list-style: none;
+}
+
+.shelf li {
+  display: flex;
+  align-items: flex-end;
+  height: 314px;
+  padding-bottom: 14px;
+}
+
+.shelf h2 {
+  padding: 4px 12px 12px;
+  color: white;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+/* Book spines */
+.spine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  border: 0;
+  border-radius: 2px;
+  font-weight: 800;
+  line-height: 1.1;
+  transition: transform 0.18s ease-out;
+}
+
+.spine::before,
+.spine::after {
+  width: 100%;
+  height: 6px;
+  background: var(--band);
+  content: "";
+}
+
+.spine span {
+  max-width: 100%;
+  max-height: 200px;
+  overflow: hidden;
+  writing-mode: vertical-rl;
+}
+
+.spine[aria-pressed="true"] {
+  transform: translateY(-18px);
+}
+
+/* A book on its own leans against the side */
+.shelf li:only-child {
+  margin-left: 20px;
+}
+
+.shelf li:only-child .spine {
+  rotate: -7deg;
+  transform-origin: left bottom;
+}
+
+/* Selected book */
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.details h2 {
+  font-size: 2.125rem;
+  font-weight: 800;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.notes {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+/* Form */
+form {
+  display: grid;
+  gap: 16px;
+  max-width: 640px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1.5px solid #5b6871;
+  border-radius: 3px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+[role="alert"] {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spine {
+    transition: none;
+  }
+}

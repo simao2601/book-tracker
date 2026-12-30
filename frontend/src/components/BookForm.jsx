@@ -64,12 +64,16 @@ function BookForm({ book, onSubmit, onCancel }) {
         <textarea name="notes" value={form.notes} onChange={handleChange} />
       </label>
       {error && <p role="alert">{error}</p>}
-      <button type="submit">{book ? "Save" : "Add book"}</button>
-      {onCancel && (
-        <button type="button" onClick={onCancel}>
-          Cancel
+      <div className="actions">
+        <button type="submit" className="primary">
+          {book ? "Save" : "Add book"}
         </button>
-      )}
+        {onCancel && (
+          <button type="button" onClick={onCancel}>
+            Cancel
+          </button>
+        )}
+      </div>
     </form>
   );
 }
