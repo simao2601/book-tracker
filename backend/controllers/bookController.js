@@ -1,4 +1,4 @@
-import Book from "../models/Book.js";
+import Book, { BOOK_STATUSES } from "../models/Book.js";
 
 function handleError(res, error) {
   if (error.name === "ValidationError") {
@@ -23,7 +23,12 @@ export async function createBook(req, res) {
 
 export async function getBooks(req, res) {
   try {
-    const books = await Book.find().sort({ createdAt: -1 });
+    const { status } = req.query;
+    if (status && !BOOK_STATUSES.includes(status)) {
+      return res.status(400).json({ message: "Invalid status filter" });
+    }
+    const filter = status ? { status } : {};
+    const books = await Book.find(filter).sort({ createdAt: -1 });
     res.status(200).json(books);
   } catch (error) {
     handleError(res, error);

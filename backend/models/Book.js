@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+export const BOOK_STATUSES = ["to-read", "reading", "read"];
 
 const bookSchema = new mongoose.Schema(
   {
@@ -15,7 +16,7 @@ const bookSchema = new mongoose.Schema(
     status: {
       type: String,
       enum: {
-        values: ["to-read", "reading", "read"],
+        values: BOOK_STATUSES,
         message: "Status must be to-read, reading or read",
       },
       default: "to-read",
