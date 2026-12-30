@@ -1,0 +1,14 @@
+export async function request(url, { method = "GET", body } = {}) {
+  const response = await fetch(url, {
+    method,
+    headers: body ? { "Content-Type": "application/json" } : undefined,
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await response.json().catch(() => null);
+  if (!response.ok) {
+    const error = new Error(data?.message ?? "Something went wrong");
+    error.status = response.status;
+    throw error;
+  }
+  return data;
+}

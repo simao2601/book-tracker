@@ -1,10 +1,19 @@
 import bookRoutes from "./routes/bookRoutes.js";
 import express from "express";
 import { connectDB } from "./config/db.js";
+import cookieParser from "cookie-parser";
+import authRoutes from "./routes/authRoutes.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+if (!process.env.JWT_SECRET) {
+  console.error("JWT_SECRET is missing in .env");
+  process.exit(1);
+}
+
 app.use(express.json());
+app.use(cookieParser());
+app.use("/api/auth", authRoutes);
 app.use("/api/books", bookRoutes);
 
 app.get("/", (req, res) => {

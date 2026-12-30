@@ -82,6 +82,21 @@ button.danger {
   gap: 10px;
 }
 
+button.link {
+  padding: 0;
+  border: 0;
+  text-decoration: underline;
+}
+
+header .actions {
+  align-items: center;
+}
+
+/* Sign up and log in */
+.auth {
+  max-width: 468px;
+}
+
 /* Status filter */
 .filter {
   display: flex;
