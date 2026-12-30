@@ -1,15 +1,5 @@
 import Book, { BOOK_STATUSES } from "../models/Book.js";
-
-function handleError(res, error) {
-  if (error.name === "ValidationError") {
-    return res.status(400).json({ message: error.message });
-  }
-  if (error.name === "CastError") {
-    return res.status(400).json({ message: "Invalid id or data" });
-  }
-  console.error(error);
-  res.status(500).json({ message: "Server error" });
-}
+import { handleError } from "../utils/handleError.js";
 
 export async function createBook(req, res) {
   try {
