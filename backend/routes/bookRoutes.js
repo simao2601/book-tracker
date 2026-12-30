@@ -11,7 +11,6 @@ import { requireAuth } from "../middleware/requireAuth.js";
 const router = Router();
 router.use(requireAuth);
 
-
 router.post("/", createBook);
 router.get("/", getBooks);
 router.get("/:id", getBookById);

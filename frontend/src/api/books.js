@@ -1,30 +1,15 @@
-async function request(url, options) {
-  const response = await fetch(url, options);
-  const data = await response.json().catch(() => null);
-  if (!response.ok) {
-    throw new Error(data?.message ?? "Something went wrong");
-  }
-  return data;
-}
+import { request } from "./request.js";
 
 export function getBooks() {
   return request("/api/books");
 }
 
 export function createBook(book) {
-  return request("/api/books", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(book),
-  });
+  return request("/api/books", { method: "POST", body: book });
 }
 
 export function updateBook(id, changes) {
-  return request(`/api/books/${id}`, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(changes),
-  });
+  return request(`/api/books/${id}`, { method: "PATCH", body: changes });
 }
 
 export function deleteBook(id) {
