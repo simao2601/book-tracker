@@ -1,9 +1,19 @@
 import { useState } from "react";
+import { STATUS_LABELS } from "../constants.js";
 
 const emptyForm = { title: "", author: "", status: "to-read", notes: "" };
 
-function BookForm({ onAdd }) {
-  const [form, setForm] = useState(emptyForm);
+function BookForm({ book, onSubmit, onCancel }) {
+  const [form, setForm] = useState(
+    book
+      ? {
+          title: book.title,
+          author: book.author,
+          status: book.status,
+          notes: book.notes,
+        }
+      : emptyForm
+  );
   const [error, setError] = useState("");
 
   function handleChange(event) {
@@ -18,9 +28,11 @@ function BookForm({ onAdd }) {
       return;
     }
     try {
-      await onAdd(form);
-      setForm(emptyForm);
+      await onSubmit(form);
       setError("");
+      if (!book) {
+        setForm(emptyForm);
+      }
     } catch (err) {
       setError(err.message);
     }
@@ -28,7 +40,7 @@ function BookForm({ onAdd }) {
 
   return (
     <form onSubmit={handleSubmit}>
-      <h2>Add a book</h2>
+      <h2>{book ? "Edit book" : "Add a book"}</h2>
       <label>
         Title
         <input name="title" value={form.title} onChange={handleChange} />
@@ -40,9 +52,11 @@ function BookForm({ onAdd }) {
       <label>
         Status
         <select name="status" value={form.status} onChange={handleChange}>
-          <option value="to-read">To read</option>
-          <option value="reading">Reading</option>
-          <option value="read">Read</option>
+          {Object.entries(STATUS_LABELS).map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
         </select>
       </label>
       <label>
@@ -50,7 +64,12 @@ function BookForm({ onAdd }) {
         <textarea name="notes" value={form.notes} onChange={handleChange} />
       </label>
       {error && <p role="alert">{error}</p>}
-      <button type="submit">Add book</button>
+      <button type="submit">{book ? "Save" : "Add book"}</button>
+      {onCancel && (
+        <button type="button" onClick={onCancel}>
+          Cancel
+        </button>
+      )}
     </form>
   );
 }

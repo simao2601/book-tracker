@@ -18,3 +18,15 @@ export function createBook(book) {
     body: JSON.stringify(book),
   });
 }
+
+export function updateBook(id, changes) {
+  return request(`/api/books/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(changes),
+  });
+}
+
+export function deleteBook(id) {
+  return request(`/api/books/${id}`, { method: "DELETE" });
+}

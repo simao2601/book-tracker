@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { createBook, getBooks } from "./api/books.js";
+import { createBook, deleteBook, getBooks, updateBook } from "./api/books.js";
 import BookForm from "./components/BookForm.jsx";
+import BookItem from "./components/BookItem.jsx";
 
 function App() {
   const [books, setBooks] = useState([]);
@@ -22,16 +23,31 @@ function App() {
     setBooks((current) => [newBook, ...current]);
   }
 
+  async function handleUpdate(id, changes) {
+    const updated = await updateBook(id, changes);
+    setBooks((current) =>
+      current.map((book) => (book._id === id ? updated : book))
+    );
+  }
+
+  async function handleDelete(id) {
+    await deleteBook(id);
+    setBooks((current) => current.filter((book) => book._id !== id));
+  }
+
   return (
     <main>
       <h1>Book Tracker</h1>
-      <BookForm onAdd={handleAdd} />
+      <BookForm onSubmit={handleAdd} />
       {error && <p role="alert">{error}</p>}
       <ul>
         {books.map((book) => (
-          <li key={book._id}>
-            {book.title} by {book.author} ({book.status})
-          </li>
+          <BookItem
+            key={book._id}
+            book={book}
+            onUpdate={handleUpdate}
+            onDelete={handleDelete}
+          />
         ))}
       </ul>
     </main>
