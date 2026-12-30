@@ -3,6 +3,12 @@ export const BOOK_STATUSES = ["to-read", "reading", "read"];
 
 const bookSchema = new mongoose.Schema(
   {
+    owner: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+      index: true,
+    },
     title: {
       type: String,
       required: [true, "Title is required"],

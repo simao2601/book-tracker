@@ -4,7 +4,13 @@ import { handleError } from "../utils/handleError.js";
 export async function createBook(req, res) {
   try {
     const { title, author, status, notes } = req.body ?? {};
-    const book = await Book.create({ title, author, status, notes });
+    const book = await Book.create({
+      owner: req.userId,
+      title,
+      author,
+      status,
+      notes,
+    });
     res.status(201).json(book);
   } catch (error) {
     handleError(res, error);
@@ -17,7 +23,10 @@ export async function getBooks(req, res) {
     if (status && !BOOK_STATUSES.includes(status)) {
       return res.status(400).json({ message: "Invalid status filter" });
     }
-    const filter = status ? { status } : {};
+    const filter = { owner: req.userId };
+    if (status) {
+      filter.status = status;
+    }
     const books = await Book.find(filter).sort({ createdAt: -1 });
     res.status(200).json(books);
   } catch (error) {
@@ -27,7 +36,7 @@ export async function getBooks(req, res) {
 
 export async function getBookById(req, res) {
   try {
-    const book = await Book.findById(req.params.id);
+    const book = await Book.findOne({ _id: req.params.id, owner: req.userId });
     if (!book) {
       return res.status(404).json({ message: "Book not found" });
     }
@@ -40,8 +49,8 @@ export async function getBookById(req, res) {
 export async function updateBook(req, res) {
   try {
     const { title, author, status, notes } = req.body ?? {};
-    const book = await Book.findByIdAndUpdate(
-      req.params.id,
+    const book = await Book.findOneAndUpdate(
+      { _id: req.params.id, owner: req.userId },
       { title, author, status, notes },
       { returnDocument: "after", runValidators: true }
     );
@@ -56,7 +65,10 @@ export async function updateBook(req, res) {
 
 export async function deleteBook(req, res) {
   try {
-    const book = await Book.findByIdAndDelete(req.params.id);
+    const book = await Book.findOneAndDelete({
+      _id: req.params.id,
+      owner: req.userId,
+    });
     if (!book) {
       return res.status(404).json({ message: "Book not found" });
     }
