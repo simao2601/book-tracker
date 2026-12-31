@@ -40,7 +40,13 @@ You need [Git](https://git-scm.com/) and [Docker Desktop](https://www.docker.com
    cp backend/.env.example backend/.env
    ```
 
-3. Open `backend/.env` and replace the value of `JWT_SECRET` with a long random text.
+3. Generate a random secret:
+
+   ```bash
+   docker run --rm node:26-alpine node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+   ```
+
+   Open `backend/.env` and replace the value of `JWT_SECRET` with the text that appears.
 
 4. Start the application:
 
@@ -48,7 +54,15 @@ You need [Git](https://git-scm.com/) and [Docker Desktop](https://www.docker.com
    docker compose up -d --build
    ```
 
-5. Open <http://localhost:8080> and create an account.
+5. Check that the three services are running:
+
+   ```bash
+   docker compose ps
+   ```
+
+   ![Three services running](docs/screenshots/docker/01-docker-compose-ps.png)
+
+6. Open <http://localhost:8080> and create an account.
 
 To stop the application, run `docker compose down`. The data is kept in a Docker volume.
 Running `docker compose down -v` also deletes the data.
@@ -65,6 +79,8 @@ Running `docker compose down -v` also deletes the data.
 | See only one shelf | Use the filters above the bookcase, which also show the number of books |
 
 ![Login screen](docs/screenshots/app/02-login.png)
+
+![Bookcase filtered by status](docs/screenshots/app/04-filter-by-status.png)
 
 ## Requirements
 
@@ -131,7 +147,7 @@ book-tracker/
 │   ├── src/components/   React components
 │   ├── src/utils/        Look of each book spine
 │   └── tests/            Unit tests
-├── docs/screenshots/     Application, Postman and test screenshots
+├── docs/screenshots/     Application, Docker, Postman and test screenshots
 └── docker-compose.yml
 ```
 
